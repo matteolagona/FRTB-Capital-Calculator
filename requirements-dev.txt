@@ -1,0 +1,8 @@
+-r requirements.txt
+-e .
+pytest>=7.4
+pytest-cov>=4.1
+QuantLib>=1.33
+jupyter>=1.0
+nbconvert>=7.8
+ipykernel>=6.29

@@ -1,0 +1,38 @@
+paths:
+  figures: results/figures
+  tables: results/tables
+
+valuation_date: "2026-12-17"
+
+snapshot:
+  curves: data/zero_curves.csv
+  prices: data/prices.csv
+  spreads: data/credit_spreads.csv
+  history: data/price_history.csv
+  history_start: "2007-04-01"
+
+analysis:
+  euler_step: 1.0e-4
+  hedges:
+    ratios: {start: 0.0, stop: 2.0, points: 81}
+    pairs:
+      - {risk_class: FX, position: USD forward 6m, hedge: GBP forward 3m, title: "Dollar against sterling"}
+      - {risk_class: Equity, position: AAPL shares, hedge: JPM shares, title: "AAPL against JPM"}
+      - {risk_class: Commodity, position: WTI Jun. 2027 future, hedge: Brent Mar. 2027 future, title: "WTI against Brent"}
+  spot_grid: {start: -0.6, stop: 0.6, points: 121}
+  expected_shortfall:
+    level: 0.975
+    horizon: 10
+    stressed_window: 250
+    assets:  # liquidity horizons of MAR33.12
+      Enel: {risk_class: Equity, bucket: 5, liquidity_horizon: 10}
+      Siemens: {risk_class: Equity, bucket: 6, liquidity_horizon: 10}
+      XOM: {risk_class: Equity, bucket: 7, liquidity_horizon: 10}
+      AAPL: {risk_class: Equity, bucket: 8, liquidity_horizon: 10}
+      JPM: {risk_class: Equity, bucket: 8, liquidity_horizon: 10}
+      TSM: {risk_class: Equity, bucket: 4, liquidity_horizon: 10}
+      Euro Stoxx 50: {risk_class: Equity, bucket: 12, liquidity_horizon: 10}
+      Brent: {risk_class: Commodity, bucket: 2, liquidity_horizon: 20}
+      Gold: {risk_class: Commodity, bucket: 7, liquidity_horizon: 20}
+      USD: {risk_class: FX, bucket: USD, liquidity_horizon: 10}
+      GBP: {risk_class: FX, bucket: GBP, liquidity_horizon: 10}

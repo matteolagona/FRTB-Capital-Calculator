@@ -1,0 +1,12 @@
+position,risk_class,bucket,tenor,underlying_tenor,sensitivity
+EUR payer swaption 1y5y,GIRR,EUR,1.0,5.0,-413556.73022431054
+USD receiver swaption 2y10y,GIRR,USD,1.0,10.0,218964.98446565698
+USD receiver swaption 2y10y,GIRR,USD,3.0,10.0,217768.45449589926
+AAPL call Jun. 2027,Equity,8,0.5,,-234004.2130553499
+JPM put Jan. 2028,Equity,8,1.0,,101256.98385495497
+JPM put Jan. 2028,Equity,8,3.0,,5099.272568235139
+Euro Stoxx 50 put Dec. 2027,Equity,12,1.0,,203543.2477671861
+USD call EUR put 6m,FX,USD/EUR,0.5,,-281762.3910870027
+GBP call USD put 1y,FX,GBP/USD,1.0,,309836.5573442341
+WTI Jun. 2027 call,Commodity,2,0.5,,-223853.94406523317
+Gold Jun. 2027 call,Commodity,7,0.5,,272223.28166885744

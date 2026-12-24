@@ -1,0 +1,60 @@
+reporting_currency: EUR
+
+issuers:
+  Italy: {bucket: 1, spread: "Italy against Germany, 10 years"}
+  US Treasury: {bucket: 1, spread: null}
+  Bank A: {bucket: 3, spread: "US corporate, A"}
+  Bank B: {bucket: 3, spread: "US corporate, A"}
+  Industrial C: {bucket: 4, spread: "US corporate, BBB"}
+  Technology D: {bucket: 6, spread: "US corporate, A"}
+  Retailer E: {bucket: 13, spread: "US corporate, BB"}
+
+equities:
+  TSM: {bucket: 4, currency: USD}
+  Enel: {bucket: 5, currency: EUR}
+  Siemens: {bucket: 6, currency: EUR}
+  XOM: {bucket: 7, currency: USD}
+  AAPL: {bucket: 8, currency: USD}
+  JPM: {bucket: 8, currency: USD}
+  Euro Stoxx 50: {bucket: 12, currency: EUR, dividend_yield: 0.025}
+
+commodities:
+  WTI: {bucket: 2, currency: USD}
+  Brent: {bucket: 2, currency: USD}
+  Gold: {bucket: 7, currency: USD}
+
+positions:
+  - {id: BTP 10y, desk: Rates, type: bond, currency: EUR, quantity: 20.0e+6, coupon: 0.043, maturity: "2036-11-01", frequency: 2, issuer: Italy}
+  - {id: Treasury 5y, desk: Rates, type: bond, currency: USD, quantity: 15.0e+6, coupon: 0.0475, maturity: "2031-11-30", frequency: 2, issuer: US Treasury}
+  - {id: EUR payer swap 10y, desk: Rates, type: swap, currency: EUR, quantity: 15.0e+6, fixed_rate: 0.0325, years: 10}
+  - {id: USD receiver swap 2y, desk: Rates, type: swap, currency: USD, quantity: -25.0e+6, fixed_rate: 0.0480, years: 2}
+  - {id: EUR payer swaption 1y5y, desk: Rates, type: swaption, currency: EUR, quantity: -30.0e+6, kind: payer, strike: 0.0325, expiry: "2027-12-17", years: 5, volatility: 0.0080}
+  - {id: USD receiver swaption 2y10y, desk: Rates, type: swaption, currency: USD, quantity: 12.0e+6, kind: receiver, strike: 0.0500, expiry: "2028-12-15", years: 10, volatility: 0.0100}
+
+  - {id: Bank A bond 5y, desk: Credit, type: bond, currency: USD, quantity: 6.0e+6, coupon: 0.056, maturity: "2031-09-15", frequency: 2, issuer: Bank A}
+  - {id: Bank B bond 7y, desk: Credit, type: bond, currency: USD, quantity: -4.0e+6, coupon: 0.055, maturity: "2033-06-15", frequency: 2, issuer: Bank B}
+  - {id: Industrial C bond 7y, desk: Credit, type: bond, currency: USD, quantity: 5.0e+6, coupon: 0.061, maturity: "2033-10-15", frequency: 2, issuer: Industrial C}
+  - {id: Technology D bond 10y, desk: Credit, type: bond, currency: USD, quantity: 4.0e+6, coupon: 0.058, maturity: "2036-08-15", frequency: 2, issuer: Technology D}
+  - {id: Retailer E bond 4y, desk: Credit, type: bond, currency: USD, quantity: 3.0e+6, coupon: 0.070, maturity: "2030-12-15", frequency: 2, issuer: Retailer E}
+  - {id: USD payer swap 5y, desk: Credit, type: swap, currency: USD, quantity: 12.0e+6, fixed_rate: 0.0480, years: 5}
+
+  - {id: AAPL shares, desk: Equity, type: share, name: AAPL, quantity: 6000}
+  - {id: JPM shares, desk: Equity, type: share, name: JPM, quantity: 4000}
+  - {id: XOM shares, desk: Equity, type: share, name: XOM, quantity: -5000}
+  - {id: TSM shares, desk: Equity, type: share, name: TSM, quantity: 2000}
+  - {id: Siemens shares, desk: Equity, type: share, name: Siemens, quantity: 4000}
+  - {id: Enel shares, desk: Equity, type: share, name: Enel, quantity: 60000}
+  - {id: AAPL call Jun. 2027, desk: Equity, type: equity_option, name: AAPL, quantity: -10000, kind: call, strike: 360, expiry: "2027-06-17", volatility: 0.28}
+  - {id: JPM put Jan. 2028, desk: Equity, type: equity_option, name: JPM, quantity: 4000, kind: put, strike: 270, expiry: "2028-01-21", volatility: 0.28}
+  - {id: Euro Stoxx 50 put Dec. 2027, desk: Equity, type: equity_option, name: Euro Stoxx 50, quantity: 500, kind: put, strike: 5700, expiry: "2027-12-17", volatility: 0.19}
+
+  - {id: USD forward 6m, desk: FX, type: fx_forward, base: USD, quote: EUR, quantity: -20.0e+6, strike: 0.9290, expiry: "2027-06-17"}
+  - {id: GBP forward 3m, desk: FX, type: fx_forward, base: GBP, quote: EUR, quantity: 5.0e+6, strike: 1.1900, expiry: "2027-03-17"}
+  - {id: USD call EUR put 6m, desk: FX, type: fx_option, base: USD, quote: EUR, quantity: -15.0e+6, kind: call, strike: 0.9500, expiry: "2027-06-17", volatility: 0.080}
+  - {id: GBP call USD put 1y, desk: FX, type: fx_option, base: GBP, quote: USD, quantity: 8.0e+6, kind: call, strike: 1.3000, expiry: "2027-12-17", volatility: 0.085}
+
+  - {id: WTI Jun. 2027 future, desk: Commodity, type: future, name: WTI, quantity: 60000, contract: WTI Jun. 2027, expiry: "2027-05-20"}
+  - {id: WTI Dec. 2027 future, desk: Commodity, type: future, name: WTI, quantity: -30000, contract: WTI Dec. 2027, expiry: "2027-11-19"}
+  - {id: Brent Mar. 2027 future, desk: Commodity, type: future, name: Brent, quantity: -20000, contract: Brent Mar. 2027, expiry: "2027-01-29"}
+  - {id: WTI Jun. 2027 call, desk: Commodity, type: future_option, name: WTI, quantity: -40000, contract: WTI Jun. 2027, kind: call, strike: 90, expiry: "2027-05-17", future_expiry: "2027-05-20", volatility: 0.36}
+  - {id: Gold Jun. 2027 call, desk: Commodity, type: future_option, name: Gold, quantity: 1500, contract: Gold Jun. 2027, kind: call, strike: 3900, expiry: "2027-05-25", future_expiry: "2027-06-28", volatility: 0.20}
